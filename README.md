@@ -3,11 +3,18 @@ This API or whatever you want to call this brings some basic functions of GDscri
 
 The functions included are :
 is_on_floor()
-is_on_wall()
 move_and_slide()
 get_vector()
 is_action_pressed()
 is_action_just_pressed()
+get_floor_normal() -- New
+get_wall_normal() -- New
+is_on_floor_only() -- New
+is_on_wall_only() -- New
+is_on_ceiling_only() -- New
+is_on_ceiling() -- New
+is_looking_at_wall() -- New
+is_on_wall() -- New
 
 However, this only is ported to PC, if you report any bugs please let me know.
 
