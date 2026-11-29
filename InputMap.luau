@@ -57,18 +57,19 @@ UserInputService.InputBegan:Connect(function(input, gameProcessed)
 	if gameProcessed then return end
 	if input.UserInputType == Enum.UserInputType.Keyboard then
 		KeysPressed[input.KeyCode] = true
-		task.defer(function()
-			KeysPressed[input.KeyCode] = nil
-		end)
 	end
 end)
 
 InputMap.is_action_just_pressed = function(actionName)
 	local keys = Actions[actionName]
-	if not keys then return false end
-
+	if not keys then
+		table.clear(KeysPressed)
+		return false
+	end
+	
 	for _, key in keys do
 		if KeysPressed[key] then
+			KeysPressed[key] = nil
 			return true
 		end
 	end
