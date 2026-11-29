@@ -43,8 +43,6 @@ Module.is_on_floor_only = function(self)
 end
 
 Module.get_floor_normal = function(self)
-	if self.Humanoid.FloorMaterial ~= Enum.Material.Air then return true end
-
 	local params = RaycastParams.new()
 	params.FilterDescendantsInstances = {self.Model}
 	params.FilterType = Enum.RaycastFilterType.Exclude
