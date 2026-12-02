@@ -36,7 +36,7 @@ Module.is_on_floor = function(self)
 end
 
 Module.is_on_floor_only = function(self)
-	if self.is_on_floor() and not self.is_on_ceiling() and not self.is_on_wall() then
+	if self:is_on_floor() and not self:is_on_ceiling() and not self:is_on_wall() then
 		return true
 	end
 	return false
@@ -79,7 +79,7 @@ Module.is_on_ceiling = function(self)
 end
 
 Module.is_on_ceiling_only = function(self)
-	if self.is_on_ceiling() and not self.is_on_floor() and not self.is_on_wall() then
+	if self:is_on_ceiling() and not self:is_on_floor() and not self:is_on_wall() then
 		return true
 	end
 	return false
@@ -118,7 +118,7 @@ Module.is_on_wall = function(self)
 end
 
 Module.is_on_wall_only = function(self)
-	if self.is_on_wall() and not self.is_on_floor() and not self.is_on_ceiling() then
+	if self:is_on_wall() and not self:is_on_floor() and not self:is_on_ceiling() then
 		return true
 	end
 	return false
