@@ -1,4 +1,4 @@
-# RBscriptAPI
+# LuauGD
 This API, brings some GDscript CharacterBody3D functions to Roblox!
 ___
 This API uses metatables, is very simple and I recommend using RunService, anyways here's every function :
