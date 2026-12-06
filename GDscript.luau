@@ -161,5 +161,3 @@ Module.move_and_collide = function(self, motion: Vector3)
 end
 
 return Module
-
-return Module
