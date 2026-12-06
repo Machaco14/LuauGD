@@ -9,6 +9,7 @@ local Actions = {
 	Left = {Enum.KeyCode.A},
 	Right = {Enum.KeyCode.D},
 	Jump = {Enum.KeyCode.Space},
+	Sprint = {Enum.KeyCode.LeftShift},
 }
 
 --[[
@@ -30,14 +31,45 @@ More code	 |
 ]]
 
 local UserInputService = game:GetService("UserInputService")
-local KeysPressed = {}
+local RunService = game:GetService("RunService")
 
-InputMap.is_action_pressed = function(actionName)
-	local keys = Actions[actionName]
-	if not keys then return false end
+local JustPressed = {}
+local WarnedActions = {}
 
-	for _, key in keys do
-		if UserInputService:IsKeyDown(key) then
+local function warnMissingAction(actionName: string)
+	if not WarnedActions[actionName] then
+		WarnedActions[actionName] = true
+		warn("[InputMap] Action not found: " .. tostring(actionName))
+	end
+end
+
+local function isInputDown(input: EnumItem): boolean
+	if typeof(input) ~= "EnumItem" then
+		return false
+	end
+
+	if input.EnumType == Enum.KeyCode then
+		return UserInputService:IsKeyDown(input)
+	elseif input.EnumType == Enum.UserInputType then
+		return UserInputService:IsMouseButtonPressed(input)
+	end
+
+	return false
+end
+
+InputMap.is_action_pressed = function(actionName: string): boolean
+	if UserInputService:GetFocusedTextBox() then
+		return false
+	end
+
+	local actionInputs = Actions[actionName]
+	if not actionInputs then
+		warnMissingAction(actionName)
+		return false
+	end
+
+	for _, input in actionInputs do
+		if isInputDown(input) then
 			return true
 		end
 	end
@@ -45,7 +77,7 @@ InputMap.is_action_pressed = function(actionName)
 	return false
 end
 
-InputMap.get_vector = function(negX, posX, negY, posY)
+InputMap.get_vector = function(negX: string, posX: string, negY: string, posY: string): Vector2
 	local x = (if InputMap.is_action_pressed(posX) then 1 else 0) - (if InputMap.is_action_pressed(negX) then 1 else 0)
 	local y = (if InputMap.is_action_pressed(posY) then 1 else 0) - (if InputMap.is_action_pressed(negY) then 1 else 0)
 
@@ -55,30 +87,32 @@ end
 
 UserInputService.InputBegan:Connect(function(input, gameProcessed)
 	if gameProcessed then return end
+
 	if input.UserInputType == Enum.UserInputType.Keyboard then
-		KeysPressed[input.KeyCode] = true
+		JustPressed[input.KeyCode] = true
+	else
+		JustPressed[input.UserInputType] = true
 	end
 end)
 
-UserInputService.InputEnded:Connect(function(input)
-	if input.UserInputType == Enum.UserInputType.Keyboard then
-		KeysPressed[input.KeyCode] = nil
-	end
+RunService.Heartbeat:Connect(function()
+	table.clear(JustPressed)
 end)
 
-InputMap.is_action_just_pressed = function(actionName)
+InputMap.is_action_just_pressed = function(actionName: string): boolean
 	local keys = Actions[actionName]
-	if not keys then return false end
+	if not keys then
+		warnMissingAction(actionName)
+		return false
+	end
 
 	for _, key in keys do
-		if KeysPressed[key] then
-			KeysPressed[key] = nil
+		if JustPressed[key] then
 			return true
 		end
 	end
 
 	return false
 end
-
 
 return InputMap
